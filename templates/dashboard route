@@ -1,0 +1,12 @@
+@app.route('/dashboard')
+def dashboard():
+
+    conn = sqlite3.connect('database.db')
+    cursor = conn.cursor()
+
+    cursor.execute("SELECT * FROM events")
+    events = cursor.fetchall()
+
+    conn.close()
+
+    return render_template('dashboard.html', events=events)
